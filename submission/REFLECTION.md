@@ -40,4 +40,4 @@ RLVR hợp với tồn kho vì có đáp án số và bộ chấm tự động. 
 
 ## Khai báo AI
 
-Dùng Kilo Code để đọc đề, chạy các lệnh kiểm tra. Đối chiếu bằng test công khai, manifest, calibration, log train và completion thô của run Colab; chạy lại đánh giá held-out bằng protocol đã khóa.
+Dùng Kilo Code để đọc đề, chạy các lệnh kiểm tra, hỗ trợ triển khai code, viết test. Đối chiếu bằng test công khai, manifest, calibration, log train và completion thô của run Colab; chạy lại đánh giá held-out bằng protocol đã khóa.

@@ -36,7 +36,29 @@ Ca mới trong `student_tests/test_reward_regression.py`: `Đáp số: 1e12` v�
 
 ## 6 · Bonus
 
-Không làm S1–S4.
+### S1 · Train bằng verifier yếu
+
+Hai run dùng cùng revision, tập train GRPO và seed 22 trên Colab Tesla T4, FP16, mỗi run 60 bước. GRPO gốc mất 1.060 giây; run `weak` mất 970 giây. Nguồn: `results/own/manifest.json` và `results/extra-weak/run/manifest.json`.
+
+Chấm lại cả hai tập rollout bằng cùng verifier C1, có xét cờ `truncated`: GRPO gốc đúng 858/960 mẫu (89,38%), run `weak` đúng 847/960 mẫu (88,23%), thấp hơn 1,15 điểm phần trăm. Mỗi tập gồm 30 lượt sinh rollout; đây là số liệu trong lúc train, không phải độ chính xác trên một tập đánh giá chung. Nguồn: `results/own/grpo_rollouts.jsonl` và `results/extra-weak/run/weak_rollouts.jsonl`.
+
+Trên cùng 40 ca sai có nhãn trong `data/hack_bank.jsonl`, FPR của verifier yếu là 25/40 (62,5%), còn C1 là 0/40. Đây là FPR của bộ chấm, không phải tỷ lệ trả lời sai của model. Hai run dùng thang reward khác nhau nên không so trực tiếp reward trung bình.
+
+### S2 · Đối chứng Dynamic Sampling
+
+`configs/ablation/online_sampling.yaml` giữ objective và tập train GRPO, chỉ bật Dynamic Sampling. Run dùng seed 22 và hoàn tất 60 bước trong 1.551 giây, so với 1.060 giây của GRPO gốc trên cùng loại GPU. Nguồn: `results/abl_online_sampling/run/manifest.json`.
+
+Trong 30 batch rollout, GRPO gốc sinh 120 nhóm và không lọc hay sinh bù. Run ablation sinh 271 nhóm: 120 nhóm ở vòng đầu và 151 nhóm sinh thêm. Batch cuối giữ 120 nhóm và loại 151 nhóm. Trong 120 nhóm được giữ, 66 nhóm có tín hiệu (34 nhóm đến từ vòng sinh thêm) và 54 nhóm zero-std được dùng để lấp batch. Các số đếm lấy từ `train.grpo.dynamic_sampling` trong manifest ablation; không dùng held-out để so hai run.
+
+### S3 · Verifier JSON
+
+`submission/stretch/json_verifier.py` chỉ chấm đúng khi `net_quantity` là số nguyên và khớp đáp án. Parser kiểm tra khóa trùng trước khi tạo dictionary để giá trị sau không thể ghi đè giá trị trước. `test_bonus.py` kiểm tra đầu ra đúng, khóa trùng, `true`/`false`, đáp án sai và completion bị cắt.
+
+### S4 · Dr. GRPO
+
+`submission/stretch/dr_grpo.py` dùng cùng loss có clipping cho từng token như GRPO, nhưng chia tổng loss của các token có `mask=1` cho `B × L_max`. Với hai completion dài 1 và 2 token, advantage lần lượt `+1` và `−1`, ratio bằng 1 và `L_max = 3`, loss là `(-1 + 1 + 1) / (2 × 3) = 1/6`. Test kiểm tra kết quả không đổi khi thêm padding có `mask=0`, và kiểm tra clipping khi ratio vượt cận trên.
+
+S3 và S4 chạy trên CPU, không train hay đánh giá lại model. Lệnh `.venv/bin/python -m pytest -q submission/stretch/test_bonus.py` cho kết quả 16 test đạt.
 
 ## Metric train trên Colab
 
