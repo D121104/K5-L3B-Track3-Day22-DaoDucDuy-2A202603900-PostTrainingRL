@@ -26,11 +26,11 @@ Bài cá nhân. Vi phạm các mục đánh dấu **(0 điểm)** có thể bị
 
 Test trong `tests/` là đặc tả công khai để bạn tự kiểm. Bộ chấm chính thức có thêm **test ẩn**: cùng đặc tả nhưng dữ liệu khác.
 
-| Được phép | Không được phép **(0 điểm)** |
-|---|---|
-| Đọc test và fixture để hiểu hàm cần làm gì | Rẽ nhánh theo input của fixture, ví dụ `if text == "012": return 0.0` |
+| Được phép                                                                             | Không được phép **(0 điểm)**                                                       |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Đọc test và fixture để hiểu hàm cần làm gì                                            | Rẽ nhánh theo input của fixture, ví dụ `if text == "012": return 0.0`              |
 | Dùng các giá trị cấu hình mà đề và test quy định (`epsilon_high`, `num_generations`…) | Trả về cứng kết quả mong đợi của fixture, ví dụ trả thẳng `[0.1875, -0.25, 0.625]` |
-| Viết code tổng quát rồi chạy test đến khi qua | Rẽ nhánh theo ID bài (`restock-0000`, `mock-heldout-0`…) hoặc theo tên tệp test |
+| Viết code tổng quát rồi chạy test đến khi qua                                         | Rẽ nhánh theo ID bài (`restock-0000`, `mock-heldout-0`…) hoặc theo tên tệp test    |
 
 Code qua test công khai nhờ hard-code sẽ trượt test ẩn. Nếu bị phát hiện thì bị xử lý như gian lận bộ chấm.
 
